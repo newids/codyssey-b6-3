@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}회원{% endblock %}
+{% block content %}
+<h1>회원 목록</h1>
+<ul class="list">
+  {% for m in members %}
+  <li class="row">
+    <div class="row-main">
+      <div><a class="row-title" href="/members/{{ m.user.id }}">{{ m.user.display_name }}</a>
+        <span class="muted small">@{{ m.user.username }}</span>
+        {% if current_user and m.user.id == current_user.id %}<span class="badge">나</span>{% endif %}</div>
+      <div class="muted small-block">메모 {{ m.memo_count }}개 · {{ m.joined_at.strftime('%Y-%m-%d') }} 가입</div>
+    </div>
+    <a class="btn btn-small" href="/members/{{ m.user.id }}">상세</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

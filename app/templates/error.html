@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="card center">
+  <p class="error-code">{{ status_code }}</p>
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  <div class="actions">
+    {% if current_user %}<a class="btn btn-primary" href="/memos">내 메모로</a>{% else %}<a class="btn btn-primary" href="/login">로그인</a>{% endif %}
+    <a class="btn btn-ghost" href="/">홈으로</a>
+  </div>
+</section>
+{% endblock %}

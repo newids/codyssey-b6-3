@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# 로컬 DB (서버 첫 실행 시 자동 생성 + 테스트 계정 시드)
+*.db
+*.sqlite3
+
+# 비밀값
+.env
+.env.*
+
+# 도구 / OS
+.serena/
+.idea/
+.vscode/
+.DS_Store

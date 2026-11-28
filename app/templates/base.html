@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}메모 공유{% endblock %} · 메모 공유</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">메모 공유</a>
+    <nav aria-label="주 메뉴">
+      {% if current_user %}
+        <a href="/memos">내 메모</a>
+        <a href="/shares">공유함</a>
+        <a href="/members">회원</a>
+        <span class="welcome" data-testid="welcome"><strong>{{ current_user.display_name }}</strong>님 환영합니다</span>
+        <form method="post" action="/logout" class="inline">
+          <button class="btn btn-small" type="submit">로그아웃</button>
+        </form>
+      {% else %}
+        <a class="btn btn-small" href="/signup">회원가입</a>
+        <a class="btn btn-small btn-primary" href="/login">로그인</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="container">
+    {% if flash %}<p class="flash flash-{{ flash.kind }}" role="status">{{ flash.text }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

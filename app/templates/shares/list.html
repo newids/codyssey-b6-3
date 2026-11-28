@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import share_row with context %}
+{% block title %}공유함{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>공유함</h1>
+  {% if pending_count %}<span class="status status-pending">받은 요청 {{ pending_count }}건 대기중</span>{% endif %}
+</div>
+
+<nav class="tabs" aria-label="공유함 구분">
+  {% for key, label in boxes.items() %}
+  <a class="tab {{ 'active' if key == box else '' }}" href="/shares?box={{ key }}"
+     {% if key == box %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+
+<form class="search" method="get" action="/shares">
+  <input type="hidden" name="box" value="{{ box }}">
+  <label class="sr-only" for="status">상태</label>
+  <select id="status" name="status">
+    <option value="">전체 상태</option>
+    {% for s in statuses %}<option value="{{ s.value|lower }}" {% if s == status %}selected{% endif %}>{{ s.label }}</option>{% endfor %}
+  </select>
+  <button class="btn" type="submit">필터</button>
+</form>
+
+{% if items %}
+<ul class="list">
+  {% for item in items %}{{ share_row(item, request.url.path ~ ('?' ~ request.url.query if request.url.query else '')) }}{% endfor %}
+</ul>
+{% else %}
+<p class="empty">{{ '해당 상태의 ' if status else '' }}{{ boxes[box] }}이 없습니다.</p>
+{% endif %}
+{% endblock %}

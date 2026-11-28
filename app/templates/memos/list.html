@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import user_link %}
+{% block title %}내 메모{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>내 메모</h1>
+  <a class="btn btn-primary" href="/memos/new">새 메모 작성</a>
+</div>
+
+<form class="search" method="get" action="/memos">
+  <input type="search" name="q" value="{{ q }}" placeholder="제목 또는 내용으로 검색" aria-label="검색어">
+  <button class="btn" type="submit">검색</button>
+  {% if q %}<a class="btn btn-ghost" href="/memos">전체 보기</a>{% endif %}
+</form>
+{% if q %}<p class="muted">"{{ q }}" 검색 결과: 내 메모 {{ my_memos|length }}건 · 공유받은 메모 {{ shared_memos|length }}건</p>{% endif %}
+
+{% if my_memos %}
+<ul class="list">
+  {% for memo in my_memos %}
+  <li class="row">
+    <div class="row-main">
+      <div>{% if memo.is_pinned %}<span class="badge">중요</span>{% endif %}
+        <a class="row-title" href="/memos/{{ memo.id }}">{{ memo.title }}</a></div>
+      <div class="muted small-block">{{ memo.updated_at.strftime('%Y-%m-%d %H:%M') }} 수정</div>
+    </div>
+    <a class="btn btn-small" href="/memos/{{ memo.id }}">상세보기</a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">{% if q %}검색 결과가 없습니다.{% else %}아직 메모가 없습니다. 첫 메모를 작성해 보세요.{% endif %}</p>
+{% endif %}
+
+<h2 id="shared">공유받은 메모 <span class="muted small">(수락한 공유)</span></h2>
+{% if shared_memos %}
+<ul class="list">
+  {% for memo in shared_memos %}
+  <li class="row">
+    <div class="row-main">
+      <div><a class="row-title" href="/memos/{{ memo.id }}">{{ memo.title }}</a></div>
+      <div class="muted small-block">작성자 {{ user_link(memo.author) }}</div>
+    </div>
+    <a class="btn btn-small" href="/memos/{{ memo.id }}">열람</a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty small-empty">공유받은 메모가 없습니다. <a href="/shares?box=received&status=pending">대기중인 요청</a>을 확인해 보세요.</p>
+{% endif %}
+{% endblock %}

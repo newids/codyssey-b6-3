@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+
+{% if errors %}<p class="error-box" role="alert">입력값을 확인해 주세요.</p>{% endif %}
+
+<form class="card form" method="post" action="{{ action }}" novalidate>
+  <label for="title">제목 <span class="required">*</span></label>
+  <input id="title" name="title" type="text" maxlength="100" value="{{ values.title }}"
+         {% if errors.title %}aria-invalid="true"{% endif %} autofocus>
+  {% if errors.title %}<p class="field-error">{{ errors.title }}</p>{% endif %}
+
+  <label for="content">내용</label>
+  <textarea id="content" name="content" rows="8">{{ values.content }}</textarea>
+
+  <label class="check">
+    <input type="checkbox" name="is_pinned" value="true" {% if values.is_pinned %}checked{% endif %}>
+    중요 메모로 표시
+  </label>
+
+  <div class="actions">
+    <button class="btn btn-primary" type="submit">저장</button>
+    <a class="btn btn-ghost" href="{{ '/memos/%d' % memo_id if memo_id else '/memos' }}">취소</a>
+  </div>
+</form>
+{% endblock %}

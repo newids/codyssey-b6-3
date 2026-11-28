@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import share_row with context %}
+{% block title %}{{ profile.user.display_name }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ profile.user.display_name }} <span class="muted small">@{{ profile.user.username }}</span>
+    {% if is_me %}<span class="badge">나</span>{% endif %}</h1>
+  <p class="muted">작성한 메모 {{ profile.memo_count }}개</p>
+</section>
+
+{% if is_me %}
+<section class="section">
+  <h2>내가 쓴 메모</h2>
+  {% if my_memos %}
+  <ul class="list">{% for memo in my_memos %}
+    <li class="row"><div class="row-main"><a class="row-title" href="/memos/{{ memo.id }}">{{ memo.title }}</a></div></li>
+  {% endfor %}</ul>
+  {% else %}<p class="empty small-empty">아직 메모가 없습니다.</p>{% endif %}
+</section>
+{% else %}
+<section class="section">
+  <h2>{{ profile.user.display_name }}님과 주고받은 공유 <span class="muted small">{{ items|length }}건</span></h2>
+  {% if items %}
+  <ul class="list">{% for item in items %}{{ share_row(item, '/members/%d' % profile.user.id) }}{% endfor %}</ul>
+  {% else %}<p class="empty small-empty">아직 주고받은 공유가 없습니다. 내 메모 상세 화면에서 공유를 요청해 보세요.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

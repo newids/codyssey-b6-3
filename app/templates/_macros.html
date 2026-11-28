@@ -1,0 +1,38 @@
+{% macro status_badge(status) -%}
+<span class="status status-{{ status.value|lower }}">{{ status.label }}</span>
+{%- endmacro %}
+
+{% macro user_link(user) -%}
+<a href="/members/{{ user.id }}">{{ user.display_name }}</a> <span class="muted small">@{{ user.username }}</span>
+{%- endmacro %}
+
+{# 공유 요청 한 줄. actions 는 서비스(ShareService)가 계산해 준 "지금 누를 수 있는 버튼" #}
+{% macro share_row(item, next, show_memo=True) -%}
+{% set s = item.share %}
+<li class="row" data-share-id="{{ s.id }}">
+  <div class="row-main">
+    <div>
+      {{ status_badge(s.status) }}
+      {% if show_memo %}
+        {% if current_user.id == s.sender.id or s.status.value == 'ACCEPTED' %}
+        <a class="row-title" href="/memos/{{ s.memo.id }}">{{ s.memo.title }}</a>
+        {% else %}<span class="row-title">{{ s.memo.title }}</span>{% endif %}
+      {% endif %}
+    </div>
+    <div class="muted small-block">
+      {{ s.sender.display_name }} → {{ s.receiver.display_name }}
+      · 요청 {{ s.created_at.strftime('%m-%d %H:%M') }}
+      {% if s.responded_at %}· 처리 {{ s.responded_at.strftime('%m-%d %H:%M') }}{% endif %}
+    </div>
+    {% if s.message %}<div class="message">“{{ s.message }}”</div>{% endif %}
+  </div>
+  <div class="row-actions">
+    {% for action in item.actions %}
+    <form method="post" action="/shares/{{ s.id }}/{{ action.name }}" class="inline">
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-small {{ 'btn-danger' if action.is_danger else 'btn-primary' }}" type="submit">{{ action.label }}</button>
+    </form>
+    {% endfor %}
+  </div>
+</li>
+{%- endmacro %}

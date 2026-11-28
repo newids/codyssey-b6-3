@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}홈{% endblock %}
+{% block content %}
+{% if current_user %}
+<section class="hero">
+  <h1>{{ current_user.display_name }}님, 다시 오셨네요</h1>
+  <p class="muted">메모를 쓰고, 다른 회원에게 공유를 요청하고, 받은 요청을 수락하거나 거절해 보세요.</p>
+</section>
+<div class="stats">
+  <a class="stat" href="/memos"><span class="stat-num">{{ stats.my_memos }}</span><span>내 메모</span></a>
+  <a class="stat" href="/memos#shared"><span class="stat-num">{{ stats.shared_with_me }}</span><span>공유받은 메모</span></a>
+  <a class="stat {{ 'stat-alert' if stats.pending else '' }}" href="/shares?box=received&status=pending">
+    <span class="stat-num">{{ stats.pending }}</span><span>대기중인 받은 요청</span></a>
+</div>
+<div class="actions">
+  <a class="btn btn-primary" href="/memos/new">새 메모 작성</a>
+  <a class="btn" href="/shares">공유함 열기</a>
+</div>
+{% else %}
+<section class="hero">
+  <h1>메모를 쓰고, 회원끼리 나눠 보세요</h1>
+  <p>내 메모를 다른 회원에게 공유 요청하면, 상대가 <strong>수락</strong>해야 열람할 수 있습니다.</p>
+  <ol class="steps">
+    <li>로그인 또는 회원가입</li>
+    <li>메모 작성</li>
+    <li>다른 회원에게 공유 요청 <span class="muted">(대기중)</span></li>
+    <li>상대가 수락 / 거절 <span class="muted">(수락됨 · 거절됨)</span></li>
+  </ol>
+  <p class="muted">메모·공유 기능은 로그인한 회원만 사용할 수 있습니다.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="/login">로그인</a>
+    <a class="btn" href="/signup">회원가입</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
