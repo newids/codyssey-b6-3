@@ -155,6 +155,7 @@ app/
 └── static/style.css
 scripts/   # inspect_db.py, auth_check.sh
 demo/motion/  # 시연 재생기 (index.html, 생성기, 시나리오, 화면 템플릿)
+demo/guide-film/  # 가이드 모션 그래픽 (index.html, 장면, 렌더러)
 tests/     # 서비스 단위 + 연관관계/cascade + HTTP 통합 + 재생기 (51개)
 docs/      # 가이드 · 학습 노트 · 시연 대본 · 평가 답변 · 스크린샷 · 시연 영상
 ```
@@ -208,6 +209,10 @@ erDiagram
 | ![](docs/screenshots/08-shares-accepted.png) | ![](docs/screenshots/09-shared-memo-readonly.png) | ![](docs/screenshots/10-forbidden.png) |
 
 시연 영상(27초): [docs/demo.mp4](docs/demo.mp4)
+
+가이드 모션 그래픽(75초, 소리 없음): [docs/guide-motion.mp4](docs/guide-motion.mp4)
+[수행 가이드](docs/01-guide.md) 0~7단계의 과정과 결과를 순서대로 보여 줍니다. 화면, 응답 코드, 테스트 수는 실제로 실행해 얻은 값입니다.
+[demo/guide-film/index.html](demo/guide-film/index.html)을 브라우저로 열어도 재생되고, 고친 뒤에는 `node demo/guide-film/render.mjs`로 다시 렌더링합니다.
 
 ### 시연 재생기
 
