@@ -64,7 +64,7 @@ INFO:     Uvicorn running on http://127.0.0.1:8000
 ### 테스트 · 확인 스크립트
 
 ```bash
-python -m unittest discover -s tests -t . -v   # 테스트 43개 (임시 DB 사용, 실제 DB 영향 없음)
+python -m unittest discover -s tests -t . -v   # 테스트 51개 (임시 DB 사용, 실제 DB 영향 없음)
 ./scripts/auth_check.sh                         # curl 로 303/401/200 인증 흐름 확인 (서버 실행 중)
 python scripts/inspect_db.py                    # 순수 SQL 로 users/memos/shares JOIN 결과 출력
 ```
@@ -154,7 +154,8 @@ app/
 ├── templates/              # base, home, error, auth/, memos/, shares/, members/, _macros
 └── static/style.css
 scripts/   # inspect_db.py, auth_check.sh
-tests/     # 서비스 단위 + 연관관계/cascade + HTTP 통합 (43개)
+demo/motion/  # 시연 재생기 (index.html, 생성기, 시나리오, 화면 템플릿)
+tests/     # 서비스 단위 + 연관관계/cascade + HTTP 통합 + 재생기 (51개)
 docs/      # 가이드 · 학습 노트 · 시연 대본 · 평가 답변 · 스크린샷 · 시연 영상
 ```
 
@@ -207,6 +208,34 @@ erDiagram
 | ![](docs/screenshots/08-shares-accepted.png) | ![](docs/screenshots/09-shared-memo-readonly.png) | ![](docs/screenshots/10-forbidden.png) |
 
 시연 영상(27초): [docs/demo.mp4](docs/demo.mp4)
+
+### 시연 재생기
+
+[웹에서 바로 보기](https://newids.github.io/codyssey-b6-3/) (`main`에 푸시하면 테스트를 거쳐 GitHub Pages에 자동으로 배포됩니다)
+
+[demo/motion/index.html](demo/motion/index.html)을 브라우저로 열면 서버나 인터넷 없이 시연 과정을 한 단계씩 재생할 수 있습니다.
+왼쪽에는 브라우저 화면, 오른쪽에는 요청이 지나간 서버 처리 6단계(세션 → 회원 조회 → 로그인 관문 → 라우터 → 서비스 → DB)와 테이블 상태가 나옵니다.
+
+| 탭 | 내용 | 1배속 |
+|---|---|---|
+| 평가 시연 | [시연 대본](docs/03-demo-script.md)의 14단계 흐름 (평가 항목 1) | 약 6분 |
+| 구조와 코드 | 실제 소스와 직접 요청(curl)으로 차단·상태 규칙·연관관계·삭제 정책 확인 (항목 2·3) | 약 5분 |
+| 보너스 | 회원가입·bcrypt, 검색·필터, 전역 예외 처리 | 약 2분 30초 |
+
+| 조작 | 동작 |
+|---|---|
+| Space | 재생 / 일시 정지 |
+| ← / → | 이전 / 다음 단계 |
+| Enter | 다음 동작 |
+| [동작마다 멈춤] | 동작이 끝날 때마다 멈춤 (설명하면서 시연할 때) |
+| 아래쪽 장 이름 | 해당 장으로 이동 (`index.html#a3`처럼 주소로도 가능) |
+
+화면, 호출된 함수, SQL, 테이블 상태는 실제 앱을 임시 DB에서 실행해 기록한 값입니다. 시각만 가짜 시계(요청마다 1분)를 씁니다.
+앱 코드, 템플릿, CSS를 고쳤다면 다시 만듭니다.
+
+```bash
+python demo/motion/build_motion.py
+```
 
 ## 10. 문서
 

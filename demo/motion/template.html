@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>메모 공유 서비스 시연 재생기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*player.css*/
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1>메모 공유 서비스 시연 재생기</h1><nav id="progs" aria-label="시연 선택"></nav></header>
+<main>
+ <section id="cap" aria-label="설명"><ol id="flow" aria-label="이 동작의 처리 단계"></ol><p id="text"></p><p id="why"></p></section>
+ <section id="left" aria-label="브라우저">
+  <div id="wins"></div>
+  <div id="addr" data-at="addr"><span id="url"></span></div>
+  <div id="view" data-at="view">
+   <iframe id="page" title="기록된 앱 화면" sandbox="allow-same-origin" tabindex="-1" inert></iframe>
+   <div id="alt"></div>
+  </div>
+ </section>
+ <section id="right" aria-label="서버 처리와 DB">
+  <div id="req"></div>
+  <div id="stages"></div>
+  <div id="resp" data-at="resp"></div>
+  <div id="data" data-at="data"></div>
+ </section>
+ <div id="intro"><span></span><h2></h2><p></p><div><b>확인할 평가 항목</b><p></p></div></div>
+ <div class="spot" aria-hidden="true"><b></b></div><div class="spot" aria-hidden="true"><b></b></div>
+ <svg id="cursor" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2l16 11-7 1.2L16.5 22l-3.2 1.4-3.4-7.7L4 20z"/></svg>
+</main>
+<footer>
+ <div id="time" role="group" aria-label="장 선택"></div>
+ <div id="ctl">
+  <button id="play">재생</button>
+  <button id="prev">이전 단계</button><button id="next">다음 단계</button>
+  <button id="prevc" class="xs">이전 동작</button><button id="nextc">다음 동작</button>
+  <button id="step" aria-pressed="false" title="동작이 끝날 때마다 멈춥니다">동작마다 멈춤</button>
+  <button id="speed" aria-label="재생 속도">속도 1배</button>
+  <button id="fs" class="xs">전체 화면</button>
+  <span id="count"></span>
+ </div>
+</footer>
+</div>
+<script>
+const DATA=/*DATA*/null;
+/*player.js*/
+</script>
+</body>
+</html>

@@ -8,7 +8,10 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/">메모 공유</a>
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M15 3v5h5"/><path d="M8 13h8M8 17h5"/></svg>
+      </span>메모 공유</a>
     <nav aria-label="주 메뉴">
       {% if current_user %}
         <a href="/memos">내 메모</a>

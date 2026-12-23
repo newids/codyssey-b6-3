@@ -102,7 +102,7 @@ router = APIRouter(prefix="/memos", dependencies=[Depends(require_login)])  # �
 ## 7단계. 검증
 
 ```bash
-python -m unittest discover -s tests -t . -v      # 43 tests OK
+python -m unittest discover -s tests -t . -v      # 51 tests OK
 ./scripts/auth_check.sh                            # 인증 흐름 (서버 실행 중)
 python scripts/inspect_db.py                       # JOIN 결과 확인
 ```
