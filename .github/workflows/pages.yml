@@ -45,8 +45,8 @@ jobs:
         id: video
         uses: actions/cache@v6
         with:
-          path: docs/guide-motion.mp4
-          key: guide-motion-${{ hashFiles('demo/video/**') }}
+          path: docs/walkthrough.mp4
+          key: walkthrough-${{ hashFiles('demo/video/**') }}
       - name: Record video
         if: steps.video.outputs.cache-hit != 'true'
         run: |
@@ -64,7 +64,7 @@ jobs:
           cp -R demo/video/*.html demo/video/*.css demo/video/*.js demo/video/shots demo/video/fonts _site/video/
           mkdir _site/video/audio
           cp demo/video/audio/guide-film.m4a _site/video/audio/
-          cp docs/guide-motion.mp4 _site/video/
+          cp docs/walkthrough.mp4 _site/video/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

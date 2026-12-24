@@ -1,4 +1,4 @@
-/* 모션 그래픽을 docs/guide-motion.mp4 로 렌더링한다. 필요: ffmpeg, playwright-core
+/* 모션 그래픽을 docs/walkthrough.mp4 로 렌더링한다. 필요: ffmpeg, playwright-core
    사용법: node demo/video/render.mjs            전체 영상
            node demo/video/render.mjs 5 12.5     해당 시각(초)의 정지 화면만 OUT_DIR 에 저장
    준비: npm ci --prefix demo/video  (이 폴더의 node_modules 를 자동으로 찾는다)
@@ -52,7 +52,7 @@ if (timing.duration !== film.duration || JSON.stringify(timing.starts) !== JSON.
 if (stills.length) {
   console.log(dir);
 } else {
-  const out = join(here, "../../docs/guide-motion.mp4");
+  const out = join(here, "../../docs/walkthrough.mp4");
   execFileSync("ffmpeg", ["-v", "error", "-y", "-framerate", String(FPS), "-i", join(dir, "%05d.jpg"),
     "-i", join(here, "audio/guide-film.m4a"), "-map", "0:v", "-map", "1:a", "-c:a", "copy", "-t", String(DURATION), "-c:v", "libx264", "-crf", "19",
     "-preset", "medium", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], { stdio: "inherit" });
