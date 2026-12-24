@@ -25,3 +25,6 @@ docs/guide-motion.mp4
 
 # Node (demo/video 렌더러)
 node_modules/
+
+# 나레이션 합성 캐시 (demo/video/audio/build_audio.py)
+demo/video/audio/.cache/

@@ -62,6 +62,8 @@ jobs:
           # 재생에 필요한 파일만 복사한다. 렌더러(*.mjs)는 뺀다.
           mkdir _site/video
           cp -R demo/video/*.html demo/video/*.css demo/video/*.js demo/video/shots demo/video/fonts _site/video/
+          mkdir _site/video/audio
+          cp demo/video/audio/guide-film.m4a _site/video/audio/
           cp docs/guide-motion.mp4 _site/video/
       - uses: actions/upload-pages-artifact@v4
         with:

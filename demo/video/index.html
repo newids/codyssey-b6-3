@@ -11,6 +11,8 @@
   <div id="world"></div>
   <ol id="rail"></ol>
 </div>
+<button id="sound" type="button" aria-pressed="false" hidden>소리 켜고 처음부터</button>
+<audio id="audio" src="audio/guide-film.m4a" preload="auto"></audio>
 <script>
 // 글자 폭을 재서 배치하는 장면이 있으므로 글꼴을 먼저 불러온 뒤 장면을 만든다.
 const SCRIPTS = ["engine.js", "moves.js", "scenes-build.js", "scenes-result.js", "player.js"];
