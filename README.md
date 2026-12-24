@@ -212,7 +212,7 @@ erDiagram
 
 가이드 모션 그래픽(90초, 소리 없음): [웹에서 바로 보기](https://newids.github.io/codyssey-b6-3/video/) · [docs/guide-motion.mp4](docs/guide-motion.mp4)
 [수행 가이드](docs/01-guide.md) 0~7단계의 과정과 결과를 순서대로 보여 줍니다. 화면, 응답 코드, 테스트 수는 실제로 실행해 얻은 값입니다.
-[demo/video/index.html](demo/video/index.html)을 브라우저로 열어도 재생되고, 고친 뒤에는 `node demo/video/render.mjs`로 다시 렌더링합니다.
+[demo/video/index.html](demo/video/index.html)을 브라우저로 열어도 재생되고, 고친 뒤에는 `node demo/video/render.mjs`로 다시 렌더링합니다. 처음 한 번은 `npm ci --prefix demo/video`와 `npx --prefix demo/video playwright-core install chromium`으로 준비하고, ffmpeg도 설치해 둡니다.
 장면 전환과 움직임은 [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)(Apache-2.0)의 샷 설명을 참고해 새로 구현했습니다.
 
 ### 시연 재생기

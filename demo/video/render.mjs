@@ -1,6 +1,7 @@
 /* 모션 그래픽을 docs/guide-motion.mp4 로 렌더링한다. 필요: ffmpeg, playwright-core
    사용법: node demo/video/render.mjs            전체 영상
            node demo/video/render.mjs 5 12.5     해당 시각(초)의 정지 화면만 OUT_DIR 에 저장
+   준비: npm ci --prefix demo/video  (이 폴더의 node_modules 를 자동으로 찾는다)
    playwright-core 가 다른 곳에 있으면 PLAYWRIGHT_CORE=/경로/playwright-core/index.mjs */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";

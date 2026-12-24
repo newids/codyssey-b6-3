@@ -19,3 +19,6 @@ htmlcov/
 .idea/
 .vscode/
 .DS_Store
+
+# Node (demo/video 렌더러)
+node_modules/
