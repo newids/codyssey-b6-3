@@ -1,7 +1,7 @@
 /* 시각 t(초)만으로 화면이 정해지는 작은 타임라인. 같은 t 는 항상 같은 그림이라 프레임 단위로 렌더링할 수 있다. */
 "use strict";
-const DURATION = 75;
-const STARTS = [0, 4.5, 13, 19, 28.5, 41, 51, 61.5, 66, 71]; // 여는 장면, 0~7단계, 맺음
+const DURATION = 90;
+const STARTS = [0, 6.5, 13.5, 20.5, 32.5, 47, 57, 70, 78, 83]; // 여는 장면, 0~7단계, 맺음
 const STEPS = ["상태", "환경", "모델", "인증", "계층", "화면", "예외", "검증"];
 const PAN = 0.9;
 const TICK = '<svg viewBox="0 0 24 24"><path d="M5 13l5 5L20 7"/></svg>';
@@ -12,6 +12,14 @@ const EASE = {
   io: (p) => (p < 0.5 ? 8 * p ** 4 : 1 - Math.pow(-2 * p + 2, 4) / 2),
   pop: (p) => 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2),
   lin: (p) => p,
+  smooth: (p) => p * p * (3 - 2 * p),
+  sine: (p) => (1 - Math.cos(Math.PI * p)) / 2,
+  cubicOut: (p) => 1 - (1 - p) ** 3,
+  cubicIn: (p) => p ** 3,
+  quint: (p) => 1 - (1 - p) ** 5,
+  back: (p) => 1 + 2.70158 * (p - 1) ** 3 + 1.70158 * (p - 1) ** 2,
+  land: (p) => 1 - (1 - p) ** 3 + 0.09 * Math.sin(Math.PI * p) * p, // 끝에서 살짝 지나쳤다 돌아온다
+  fall: (p) => (p < 0.7 ? 1.3 * p * p : 1 - 4.0333 * (1 - p) ** 2), // 빨라지다가 바닥에서만 짧게 멈춘다
 };
 const BASE = { x: 0, y: 0, s: 1, r: 0, o: 1, d: 1 };
 
@@ -40,11 +48,12 @@ function put(parent, cls, box, html = "", tag = "div") {
   return el;
 }
 
+/** i = 장면 번호 또는 부모 요소 */
 function wires(i, paths) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("class", "wire");
-  scenes[i].append(svg);
+  (typeof i === "number" ? scenes[i] : i).append(svg);
   return paths.map((d) => {
     const p = document.createElementNS(ns, "path");
     p.setAttribute("d", d);
@@ -106,11 +115,13 @@ function applyRail(t) {
     li.classList.toggle("now", i === current);
     li.classList.toggle("done", i < current);
   });
-  rail.style.opacity = String(clamp((t - 3.9) / 0.5));
+  rail.style.opacity = String(clamp((t - STARTS[1] + 0.6) / 0.5));
 }
 
 function render(t) {
-  world.style.transform = `translateX(${-cameraAt(t)}px)`;
+  const x = cameraAt(t);
+  world.style.transform = `translateX(${-x}px)`;
+  scenes.forEach((el, i) => { el.style.display = Math.abs(i * 1920 - x) < 1920 ? "" : "none"; }); // 화면 밖 장면은 그리지 않는다
   applyRail(t);
   applyTracks(t);
   hooks.forEach((fn) => fn(t));

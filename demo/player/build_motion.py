@@ -1,7 +1,7 @@
 """시연 재생기 생성기.
 
-    python demo/motion/build_motion.py            # demo/motion/index.html 을 다시 만든다
-    python demo/motion/build_motion.py --stdout   # 파일을 쓰지 않고 출력한다 (테스트용)
+    python demo/player/build_motion.py            # demo/player/index.html 을 다시 만든다
+    python demo/player/build_motion.py --stdout   # 파일을 쓰지 않고 출력한다 (테스트용)
 
 시연 시나리오를 실제 앱에 요청으로 보내면서 화면 HTML, 호출된 함수, 쓰기 SQL, DB 상태를 기록하고
 그 기록을 template.html 에 넣어 파일 하나짜리 HTML 을 만든다. 설명 문구만 사람이 썼고 나머지는 모두 기록이다.

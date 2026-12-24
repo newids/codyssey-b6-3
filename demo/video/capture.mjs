@@ -1,6 +1,6 @@
 /* 영상에 쓰는 앱 화면(shots/*.jpg)을 다시 캡처한다. 공유 요청을 실제로 수락하므로 새 임시 DB 로 띄운 서버를 쓴다.
      DATABASE_URL=sqlite:////tmp/film.db SECRET_KEY=film uvicorn app.main:app --port 8765
-     node demo/guide-film/capture.mjs http://127.0.0.1:8765
+     node demo/video/capture.mjs http://127.0.0.1:8765
    버튼 위치가 바뀌면 scenes-result.js 의 클릭 좌표도 고친다. */
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";

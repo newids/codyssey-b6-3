@@ -1,4 +1,4 @@
-"""시연 재생기(demo/motion)가 실제 앱의 동작과 같은 내용을 보여 주는지 확인한다.
+"""시연 재생기(demo/player)가 실제 앱의 동작과 같은 내용을 보여 주는지 확인한다.
 
 생성기는 자기만의 임시 DB 를 쓰므로, 테스트 DB 와 섞이지 않게 별도 프로세스로 실행한다.
 """
@@ -10,8 +10,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MOTION = ROOT / "demo" / "motion"
-REBUILD = "python demo/motion/build_motion.py 를 다시 실행하세요"
+MOTION = ROOT / "demo" / "player"
+REBUILD = "python demo/player/build_motion.py 를 다시 실행하세요"
 
 
 class MotionTest(unittest.TestCase):

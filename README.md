@@ -154,8 +154,8 @@ app/
 ├── templates/              # base, home, error, auth/, memos/, shares/, members/, _macros
 └── static/style.css
 scripts/   # inspect_db.py, auth_check.sh
-demo/motion/  # 시연 재생기 (index.html, 생성기, 시나리오, 화면 템플릿)
-demo/guide-film/  # 가이드 모션 그래픽 (index.html, 장면, 렌더러)
+demo/player/  # 시연 재생기 (index.html, 생성기, 시나리오, 화면 템플릿)
+demo/video/  # 가이드 모션 그래픽 (index.html, 장면, 렌더러)
 tests/     # 서비스 단위 + 연관관계/cascade + HTTP 통합 + 재생기 (51개)
 docs/      # 가이드 · 학습 노트 · 시연 대본 · 평가 답변 · 스크린샷 · 시연 영상
 ```
@@ -210,15 +210,16 @@ erDiagram
 
 시연 영상(27초): [docs/demo.mp4](docs/demo.mp4)
 
-가이드 모션 그래픽(75초, 소리 없음): [docs/guide-motion.mp4](docs/guide-motion.mp4)
+가이드 모션 그래픽(90초, 소리 없음): [웹에서 바로 보기](https://newids.github.io/codyssey-b6-3/video/) · [docs/guide-motion.mp4](docs/guide-motion.mp4)
 [수행 가이드](docs/01-guide.md) 0~7단계의 과정과 결과를 순서대로 보여 줍니다. 화면, 응답 코드, 테스트 수는 실제로 실행해 얻은 값입니다.
-[demo/guide-film/index.html](demo/guide-film/index.html)을 브라우저로 열어도 재생되고, 고친 뒤에는 `node demo/guide-film/render.mjs`로 다시 렌더링합니다.
+[demo/video/index.html](demo/video/index.html)을 브라우저로 열어도 재생되고, 고친 뒤에는 `node demo/video/render.mjs`로 다시 렌더링합니다.
+장면 전환과 움직임은 [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)(Apache-2.0)의 샷 설명을 참고해 새로 구현했습니다.
 
 ### 시연 재생기
 
 [웹에서 바로 보기](https://newids.github.io/codyssey-b6-3/) (`main`에 푸시하면 테스트를 거쳐 GitHub Pages에 자동으로 배포됩니다)
 
-[demo/motion/index.html](demo/motion/index.html)을 브라우저로 열면 서버나 인터넷 없이 시연 과정을 한 단계씩 재생할 수 있습니다.
+[demo/player/index.html](demo/player/index.html)을 브라우저로 열면 서버나 인터넷 없이 시연 과정을 한 단계씩 재생할 수 있습니다.
 왼쪽에는 브라우저 화면, 오른쪽에는 요청이 지나간 서버 처리 6단계(세션 → 회원 조회 → 로그인 관문 → 라우터 → 서비스 → DB)와 테이블 상태가 나옵니다.
 
 | 탭 | 내용 | 1배속 |
@@ -239,7 +240,7 @@ erDiagram
 앱 코드, 템플릿, CSS를 고쳤다면 다시 만듭니다.
 
 ```bash
-python demo/motion/build_motion.py
+python demo/player/build_motion.py
 ```
 
 ## 10. 문서

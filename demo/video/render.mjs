@@ -1,6 +1,6 @@
 /* 모션 그래픽을 docs/guide-motion.mp4 로 렌더링한다. 필요: ffmpeg, playwright-core
-   사용법: node demo/guide-film/render.mjs            전체 영상
-           node demo/guide-film/render.mjs 5 12.5     해당 시각(초)의 정지 화면만 OUT_DIR 에 저장
+   사용법: node demo/video/render.mjs            전체 영상
+           node demo/video/render.mjs 5 12.5     해당 시각(초)의 정지 화면만 OUT_DIR 에 저장
    playwright-core 가 다른 곳에 있으면 PLAYWRIGHT_CORE=/경로/playwright-core/index.mjs */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -35,7 +35,7 @@ async function worker(index, jobs) {
   }
 }
 
-const DURATION = 75;
+const DURATION = 90;
 const jobs = stills.length
   ? stills.map((t) => ({ t, name: `still-${String(t).padStart(5, "0")}.jpg` }))
   : Array.from({ length: DURATION * FPS }, (_, k) => ({ t: k / FPS, name: `${String(k).padStart(5, "0")}.jpg` }));

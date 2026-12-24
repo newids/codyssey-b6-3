@@ -12,7 +12,7 @@ uvicorn app.main:app --port 8000
 - 브라우저 탭 2개: 일반 창(alice), 시크릿 창(bob). 쿠키가 분리되어 두 회원을 동시에 보여 줄 수 있습니다.
 - 에디터에 열어 둘 파일: `app/auth/dependencies.py`, `app/routers/memos.py`(router 선언부), `app/services/share_service.py`(TRANSITIONS), `app/models/memo.py`(cascade 주석)
 - 녹화본: `docs/demo.mp4` (27초)
-- 시연 재생기: `demo/motion/index.html` (서버 없이 아래 흐름을 단계별로 재생, 사용법은 README 9절)
+- 시연 재생기: `demo/player/index.html` (서버 없이 아래 흐름을 단계별로 재생, 사용법은 README 9절)
 
 ## 흐름
 
