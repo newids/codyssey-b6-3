@@ -25,6 +25,8 @@ async function worker(index, jobs) {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
     page.on("pageerror", (e) => { throw e; });
     await page.goto(`${pathToFileURL(join(here, "index.html")).href}#render`, { waitUntil: "load" });
+    await page.waitForFunction(() => document.documentElement.dataset.ready);
+    if (await page.evaluate(() => document.documentElement.dataset.fontError)) throw new Error("fonts/ 의 글꼴을 불러오지 못했습니다");
     await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]));
     for (let k = index; k < jobs.length; k += WORKERS) {
       await page.evaluate((t) => render(t), jobs[k].t);

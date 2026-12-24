@@ -20,5 +20,8 @@ htmlcov/
 .vscode/
 .DS_Store
 
+# 배포할 때 녹화하는 영상 (.github/workflows/pages.yml)
+docs/guide-motion.mp4
+
 # Node (demo/video 렌더러)
 node_modules/

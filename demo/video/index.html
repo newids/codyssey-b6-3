@@ -11,10 +11,19 @@
   <div id="world"></div>
   <ol id="rail"></ol>
 </div>
-<script src="engine.js"></script>
-<script src="moves.js"></script>
-<script src="scenes-build.js"></script>
-<script src="scenes-result.js"></script>
-<script src="player.js"></script>
+<script>
+// 글자 폭을 재서 배치하는 장면이 있으므로 글꼴을 먼저 불러온 뒤 장면을 만든다.
+const SCRIPTS = ["engine.js", "moves.js", "scenes-build.js", "scenes-result.js", "player.js"];
+const root = document.documentElement;
+Promise.all([...document.fonts].map((font) => font.load()))
+  .catch((error) => { root.dataset.fontError = "1"; console.error("글꼴을 불러오지 못해 시스템 글꼴로 재생합니다.", error); })
+  .then(() => SCRIPTS.forEach((src) => {
+    const script = document.createElement("script");
+    script.async = false; // 적은 순서대로 실행
+    script.src = src;
+    if (src === "player.js") script.onload = () => { root.dataset.ready = "1"; };
+    document.body.append(script);
+  }));
+</script>
 </body>
 </html>

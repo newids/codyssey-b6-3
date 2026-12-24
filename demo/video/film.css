@@ -1,6 +1,9 @@
+/* 어느 컴퓨터에서 렌더링해도 같은 모양이 나오도록 글꼴을 함께 둔다. 둘 다 SIL OFL 1.1 (fonts/LICENSE-*.txt) */
+@font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono.woff2") format("woff2");font-weight:100 800;font-feature-settings:"liga" 0,"calt" 0}
 :root{--bg:#f3f7f6;--card:#fff;--ink:#0b2f2b;--mute:#4b5f5c;--line:#b9cfca;--soft:#e0ecea;--key:#0f766e;--keyT:#d8eeea;
 --warn:#9a3412;--warnT:#ffe9d2;--ok:#166534;--okT:#d3f0dd;--red:#b42318;--redT:#fde0dd;--dark:#0b2f2b;
---sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Pretendard",monospace}
+--sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;--mono:"JetBrains Mono","Pretendard",monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#0b2f2b;overflow:hidden}
 #film{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font:30px/1.4 var(--sans);transform-origin:0 0;word-break:keep-all}

@@ -1,4 +1,5 @@
 # 시연 재생기(demo/player)는 첫 화면에, 가이드 모션 그래픽(demo/video)은 /video/ 에 배포한다.
+# 모션 그래픽 mp4는 저장소에 두지 않고 여기서 녹화한다. demo/video 가 그대로면 캐시에 있는 파일을 쓴다.
 # 저장소 Settings > Pages > Source는 "GitHub Actions"여야 한다.
 name: Deploy demo player
 
@@ -39,13 +40,28 @@ jobs:
       # 재생기가 현재 앱 코드로 만든 최신 파일인지도 여기서 확인된다.
       - name: Run tests
         run: python -m unittest discover -s tests -t .
+      - name: Restore recorded video
+        id: video
+        uses: actions/cache@v6
+        with:
+          path: docs/guide-motion.mp4
+          key: guide-motion-${{ hashFiles('demo/video/**') }}
+      - name: Record video
+        if: steps.video.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq ffmpeg
+          npm ci --prefix demo/video
+          npx --prefix demo/video playwright-core install --with-deps chromium
+          node demo/video/render.mjs
       - name: Prepare site
         run: |
           mkdir _site
           cp demo/player/index.html _site/index.html
           # 재생에 필요한 파일만 복사한다. 렌더러(*.mjs)는 뺀다.
           mkdir _site/video
-          cp -R demo/video/*.html demo/video/*.css demo/video/*.js demo/video/shots _site/video/
+          cp -R demo/video/*.html demo/video/*.css demo/video/*.js demo/video/shots demo/video/fonts _site/video/
+          cp docs/guide-motion.mp4 _site/video/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
