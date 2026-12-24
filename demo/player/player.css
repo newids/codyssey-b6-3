@@ -19,6 +19,11 @@ header :focus-visible{outline-color:#fff}
 #progs{display:flex;flex-wrap:wrap;gap:6px}
 #progs button{padding:0 14px;border:1px solid #ffffff70;font-weight:500}
 #progs button[aria-pressed=true]{background:#fff;color:#0b4f4a;font-weight:700}
+.links{display:flex;align-items:center;gap:6px}
+.links a{display:grid;place-items:center;min-height:44px;padding:0 10px;border-radius:8px;color:#fff;font-weight:500;text-underline-offset:4px}
+.links a:hover{background:#ffffff1f}
+.links .repo{width:44px;padding:0}
+.links svg{width:24px;height:24px;fill:currentColor}
 main{--tone:var(--key);position:relative;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,54fr) minmax(0,46fr);gap:14px 20px;padding:14px 24px 8px}
 main.red{--tone:var(--red)}
 /* 설명 */

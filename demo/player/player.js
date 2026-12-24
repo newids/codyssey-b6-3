@@ -158,7 +158,7 @@ $('#nextc').onclick=()=>{playing=true;$('#play').textContent='일시 정지';sho
 $('#step').onclick=e=>{stepMode=!stepMode;e.currentTarget.setAttribute('aria-pressed',stepMode)};
 $('#speed').onclick=e=>{pace=(pace+1)%SPEEDS.length;e.currentTarget.textContent=`속도 ${SPEEDS[pace]}배`;plan()};
 $('#fs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})};
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const onButton=e.target.closest?.('button');
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const onButton=e.target.closest?.('button,a');
   if(e.key===' '&&!onButton){e.preventDefault();play(!playing)}
   else if(e.key==='Enter'&&!onButton)$('#nextc').click();
   else if(e.key==='ArrowRight'){e.preventDefault();manual(i+1)}

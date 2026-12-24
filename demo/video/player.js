@@ -12,7 +12,7 @@ function fit() {
 const MAX_DRIFT = 0.08; // 화면과 소리가 이보다 벌어지면 화면을 소리에 맞춘다(초)
 
 function play() {
-  const audio = document.getElementById("audio"), button = document.getElementById("sound");
+  const audio = document.getElementById("audio"), button = document.getElementById("sound"), tools = document.getElementById("tools");
   let time = 0, last = performance.now(), isPlaying = true, hasSound = false;
 
   const syncAudio = () => {
@@ -34,8 +34,9 @@ function play() {
     if (hasSound) { isPlaying = true; jump(0); }
   };
 
-  button.hidden = false;
-  button.addEventListener("click", (e) => { e.stopPropagation(); toggleSound(); });
+  tools.hidden = false;
+  tools.addEventListener("click", (e) => e.stopPropagation()); // 화면 클릭(재생/멈춤)과 구분
+  button.addEventListener("click", toggleSound);
   addEventListener("click", toggle);
   addEventListener("keydown", (e) => {
     if (e.key === " " && e.target !== button) { e.preventDefault(); toggle(); }
