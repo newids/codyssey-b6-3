@@ -80,7 +80,7 @@ router = APIRouter(prefix="/memos", dependencies=[Depends(require_login)])  # �
 1. 알려진 action인가 → 아니면 404
 2. 공유 요청이 존재하는가 → 아니면 404
 3. 이 회원이 그 action을 할 수 있는 쪽(보낸 사람/받은 사람)인가 → 아니면 403
-4. 현재 상태가 `from_status`인가 → 아니면 409 (화면에서는 오류 flash)
+4. 현재 상태가 `from_status`인가 → 아니면 `InvalidStateError` (라우터가 잡아 303 + 오류 flash로 안내)
 5. 상태와 `responded_at`을 저장하고 `before`/`after`를 돌려줌 → 화면에 "대기중 → 수락됨" 표시
 
 ## 5단계. 화면 (`app/templates/`)
@@ -95,7 +95,8 @@ router = APIRouter(prefix="/memos", dependencies=[Depends(require_login)])  # �
 | 예외 | 응답 |
 |---|---|
 | `LoginRequiredError` | 303 → `/login?next=...` + 안내 flash |
-| `NotFoundError` / `ForbiddenError` / `InvalidStateError` | `error.html` 404 / 403 / 409 |
+| `NotFoundError` / `ForbiddenError` | `error.html` 404 / 403 |
+| `InvalidStateError` | 라우터가 먼저 잡아 303 → 이전 화면 + 오류 flash (`routers/shares.py`) |
 | 없는 URL, 형식 오류 (`/memos/abc`) | 404 / 400 |
 | 예상 못 한 예외 | 500 화면 (상세 내용은 서버 로그에만) |
 

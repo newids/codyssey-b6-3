@@ -192,7 +192,7 @@
   rise(put(5, "card", [960, 302, 840, 546]), T + 3.4);
   rise(put(5, "lab mono", [1000, 334], "ShareService.transition()"), T + 3.5);
   [["아는 작업인가", "아니면 404"], ["공유 요청이 있는가", "아니면 404"], ["그 작업을 할 수 있는 사람인가", "아니면 403"],
-    ["지금 상태에서 가능한가", "아니면 409"]].forEach(([q, no], k) => {
+    ["지금 상태에서 가능한가", "아니면 303 + 안내"]].forEach(([q, no], k) => {
     const at = T + 4.1 + k * 0.75;
     const row = put(5, "rule", [1000, 410 + k * 76, 760, 60], `<span class="tick">${TICK}</span>${q}<em>${no}</em>`);
     rise(row, at, 20);

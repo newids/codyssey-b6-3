@@ -57,7 +57,7 @@
 - 검사 순서는 알려진 action → 존재 → **행위자(보낸/받은 사람)** → **현재 상태** → 저장(+`responded_at`)입니다.
 - 같은 표로 `available_actions()`가 화면 버튼을 만들기 때문에, 화면과 서버 규칙이 어긋날 수 없습니다.
 - 동시 요청(더블클릭, 수락과 취소를 동시에 누름)에도 규칙이 지켜지도록 DB에서 한 번 더 막습니다.
-  - 상태 변경은 `UPDATE ... WHERE id=? AND status=<이전 상태>` 조건부로 실행하고, 바뀐 행이 없으면 409를 돌려줍니다 (`repositories/share_repository.py`).
+  - 상태 변경은 `UPDATE ... WHERE id=? AND status=<이전 상태>` 조건부로 실행하고, 바뀐 행이 없으면 서비스가 `InvalidStateError`를 던집니다 (`repositories/share_repository.py`, `share_service.py`). 라우터는 이를 잡아 303으로 돌려보내고 오류 문구를 보여 줍니다 (`routers/shares.py`).
   - 진행 중인 중복 공유는 부분 유니크 인덱스 `(memo_id, receiver_id) WHERE status IN ('PENDING','ACCEPTED')`로 막습니다 (`models/share.py`).
 
 ### Q. 부모 삭제 시 자식 처리 정책은?
@@ -84,7 +84,7 @@
  └ load_current_user (앱 전역): session["user_id"] → DB 조회 → request.state.user   (auth/dependencies.py:35)
  └ require_login (라우터 단위): user 없음 → LoginRequiredError                       (auth/dependencies.py:42)
      └ 전역 핸들러: 303 /login?next=... + 안내 flash                                (exception_handlers.py:47)
- └ 라우터 함수(current_user: CurrentUser) → 서비스가 자원 권한 검사 → 403/409/성공
+ └ 라우터 함수(current_user: CurrentUser) → 서비스가 자원 권한 검사 → 403/성공 (상태 규칙 위반은 303 + 오류 flash)
 ```
 
 - **인증**은 `require_login`(로그인 여부), **인가**는 서비스(`_find_owned`, `transition`의 행위자 검사)가 맡습니다.
@@ -107,7 +107,7 @@
 
 - CRUD의 UPDATE는 "아무 값으로나" 바꿀 수 있습니다. 실제 서비스에는 **허용된 이동, 할 수 있는 사람, 결과로 생기는 권한**이 있습니다.
   - 거절된 요청을 수락할 수 없고, 보낸 사람은 수락할 수 없으며, 수락해야 열람 권한이 생깁니다.
-- 이 규칙이 한 곳에 없으면 버튼만 숨기고 서버는 열려 있는 구멍이 생깁니다. 이 앱은 POST를 직접 보내도 403/409로 막습니다(`test_only_the_right_party_can_act`, `test_finished_request_cannot_change_again`).
+- 이 규칙이 한 곳에 없으면 버튼만 숨기고 서버는 열려 있는 구멍이 생깁니다. 이 앱은 POST를 직접 보내도 권한이 없으면 403으로, 이미 처리된 요청이면 상태를 바꾸지 않고 303 + 오류 문구로 막습니다(`test_only_the_right_party_can_act`, `test_finished_request_cannot_change_again`).
 - 상태 이력(`responded_at`)과 변경 전후 문구는 사용자가 결과를 확인하는 근거가 됩니다.
 
 ---
