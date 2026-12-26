@@ -1,8 +1,6 @@
-/* 시각 t(초)만으로 화면이 정해지는 작은 타임라인. 같은 t 는 항상 같은 그림이라 프레임 단위로 렌더링할 수 있다. */
+/* 시각 t(초)만으로 화면이 정해지는 작은 타임라인. 같은 t 는 항상 같은 그림이라 프레임 단위로 렌더링할 수 있다.
+   DURATION 과 STARTS(장면 시작 시각)는 영상마다 다르므로 앞서 불러온 timeline.js 가 정한다. demo/evaluation 도 이 파일을 쓴다. */
 "use strict";
-const DURATION = 90;
-const STARTS = [0, 6.5, 13.5, 20.5, 32.5, 47, 57, 70, 78, 83]; // 여는 장면, 0~7단계, 맺음
-const STEPS = ["상태", "환경", "모델", "인증", "계층", "화면", "예외", "검증"];
 const PAN = 0.9;
 const TICK = '<svg viewBox="0 0 24 24"><path d="M5 13l5 5L20 7"/></svg>';
 
@@ -105,24 +103,10 @@ function cameraAt(t) {
   return STARTS.slice(1).reduce((x, at) => x + 1920 * EASE.io(clamp((t - at + PAN / 2) / PAN)), 0);
 }
 
-const rail = document.getElementById("rail");
-rail.innerHTML = STEPS.map((s, i) => `<li><i><span>${i}</span>${TICK}</i>${s}</li>`).join("");
-const railItems = [...rail.children];
-
-function applyRail(t) {
-  const current = STARTS.findLastIndex((at) => t >= at) - 1;
-  railItems.forEach((li, i) => {
-    li.classList.toggle("now", i === current);
-    li.classList.toggle("done", i < current);
-  });
-  rail.style.opacity = String(clamp((t - STARTS[1] + 0.6) / 0.5));
-}
-
 function render(t) {
   const x = cameraAt(t);
   world.style.transform = `translateX(${-x}px)`;
   scenes.forEach((el, i) => { el.style.display = Math.abs(i * 1920 - x) < 1920 ? "" : "none"; }); // 화면 밖 장면은 그리지 않는다
-  applyRail(t);
   applyTracks(t);
   hooks.forEach((fn) => fn(t));
 }

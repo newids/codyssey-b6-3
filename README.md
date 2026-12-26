@@ -156,6 +156,7 @@ app/
 scripts/   # inspect_db.py, auth_check.sh
 demo/player/  # 시연 재생기 (index.html, 생성기, 시나리오, 화면 템플릿)
 demo/video/  # 가이드 모션 그래픽 (index.html, 장면, 렌더러)
+demo/evaluation/  # 평가 답변 영상 (index.html, 대본, 장면, 렌더러)
 tests/     # 서비스 단위 + 연관관계/cascade + HTTP 통합 + 재생기 (51개)
 docs/      # 가이드 · 학습 노트 · 시연 대본 · 평가 답변 · 스크린샷 · 시연 영상
 ```
@@ -215,6 +216,17 @@ erDiagram
 [demo/video/index.html](demo/video/index.html)을 브라우저로 열어도 재생되고, 고친 뒤에는 `node demo/video/render.mjs`로 다시 렌더링합니다. 처음 한 번은 `npm ci --prefix demo/video`와 `npx --prefix demo/video playwright-core install chromium`으로 준비하고, ffmpeg도 설치해 둡니다. 결과물 `docs/walkthrough.mp4`는 저장소에 두지 않고, `main`에 푸시할 때 GitHub Actions가 녹화해 배포합니다.
 나레이션은 AI 음성([Supertonic 3](https://huggingface.co/Supertone/supertonic-3))이고, 음악과 효과음은 코드로 합성했습니다. 대본([script.py](demo/video/audio/script.py))이나 장면 시각을 바꾸면 `uv run demo/video/audio/build_audio.py`로 소리를 다시 만듭니다.
 장면 전환과 움직임은 [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)(Apache-2.0)의 샷 설명을 참고해 새로 구현했습니다.
+
+평가 답변 영상(7분 49초, 한국어 나레이션·배경 음악·효과음): [웹에서 바로 보기](https://newids.github.io/codyssey-b6-3/evaluation/) · [mp4](https://newids.github.io/codyssey-b6-3/evaluation/evaluation.mp4)
+[평가항목](<B6-3 평가항목.md>)의 질문 20개를 하나씩 보여 주고 답을 설명합니다. 질문 번호를 누르면 그 질문부터 재생하고, `https://newids.github.io/codyssey-b6-3/evaluation/#3-2`처럼 주소로 열 수도 있습니다.
+화면과 응답 코드는 실제로 실행해 얻은 값이고, 아직 구현하지 않은 설계안(4-3, 4-4)은 화면에 표시했습니다.
+[demo/evaluation/index.html](demo/evaluation/index.html)을 브라우저로 열어도 재생됩니다. 준비와 배포 방법은 가이드 모션 그래픽과 같고, 고친 뒤에는 아래 순서로 다시 만듭니다.
+
+```bash
+uv run demo/evaluation/build_audio.py              # 대본(content.py)을 바꿨을 때: 소리와 시간표
+node demo/evaluation/render.mjs                    # demo/evaluation/evaluation.mp4 (저장소에는 두지 않음)
+python -m unittest discover -s demo/evaluation     # 질문이 원문과 같은지, 대본과 소리가 맞는지 확인
+```
 
 ### 시연 재생기
 

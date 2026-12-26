@@ -78,7 +78,7 @@ def effects(starts: list[float], seconds: float) -> np.ndarray:
     track = np.zeros((int(seconds * synth.SR), 2))
     scenes = (opening, states, packages, models, gate, layers, screens, errors, tests, closing)
     if len(scenes) != len(starts):
-        raise ValueError(f"장면 수가 다릅니다: engine.js {len(starts)}개, effects.py {len(scenes)}개")
+        raise ValueError(f"장면 수가 다릅니다: timeline.js {len(starts)}개, effects.py {len(scenes)}개")
     pans = [(at - 0.4, synth.whoosh(0.8), 0.16) for at in starts[1:]]  # 카메라가 다음 장면으로 넘어갈 때
     cues = [*pans, *(cue for scene, at in zip(scenes, starts) for cue in scene(at))]
     for at, sound, gain in cues:

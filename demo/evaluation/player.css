@@ -1,0 +1,55 @@
+/* 재생기 화면. 영상(#film) 바깥의 모양만 정한다. */
+html:not(.render),html:not(.render) body{height:auto;min-height:100%;overflow:auto;background:var(--bg)}
+html:not(.render) body{color:var(--ink);font:16px/1.5 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+.render #top,.render #chapters,.render #controls,.render #panel{display:none}
+.render #screen{position:fixed;inset:0}
+#top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 24px;background:var(--dark);color:#fff}
+#top h1{font-size:20px;line-height:1.3;font-weight:700;letter-spacing:0;margin-right:auto}
+.links{display:flex;gap:8px}
+.links a{display:grid;place-items:center;height:44px;padding:0 18px;border:1px solid var(--key);border-radius:999px;background:var(--card);color:var(--key);font:700 16px/1 var(--sans);text-decoration:none;white-space:nowrap}
+.links a:hover{background:var(--keyT)}
+.links .repo{width:44px;padding:0}
+.links svg{width:24px;height:24px;fill:currentColor}
+:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+#top :focus-visible{outline-color:#8ee6c0}
+html:not(.render) #page{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px 24px;padding:20px 24px}
+#left{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;width:100%;max-width:calc((100vh - 270px)*16/9);justify-self:center}
+html:not(.render) #screen{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+html:not(.render) #screen:fullscreen{border:0;border-radius:0;background:var(--dark)}
+#chapters{display:grid;grid-template-columns:7fr 4fr 4fr 5fr;gap:14px}
+#chapters div{display:flex;gap:4px}
+#chapters button{flex:1;min-width:0;min-height:44px;border:0;border-radius:8px;background:none;color:var(--mute);font:600 15px/1.2 var(--sans);cursor:pointer;white-space:nowrap}
+#chapters button:hover{background:var(--soft)}
+#chapters i{display:block;height:8px;margin-bottom:6px;border-radius:4px;background:var(--line);overflow:hidden}
+#chapters i b{display:block;height:100%;background:var(--key);transform-origin:0 0;transform:scaleX(0)}
+#chapters [aria-current=true]{color:var(--ink);font-weight:800}
+#controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#controls button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer}
+#controls button:hover{background:var(--keyT)}
+#controls #play{min-width:104px;background:var(--key);border-color:var(--key);color:#fff}
+#time{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+#panel{display:flex;flex-direction:column;gap:14px}
+#group{color:var(--key);font-weight:700}
+#question{font-size:19px;line-height:1.5;font-weight:700;letter-spacing:0;white-space:normal}
+#answer{display:grid;gap:4px;list-style:none}
+#answer button{display:block;width:100%;min-height:44px;padding:9px 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--mute);font:500 16px/1.5 var(--sans);text-align:left;cursor:pointer}
+#answer button:hover{background:var(--soft)}
+#answer [aria-current=true]{border-color:var(--key);background:var(--card);color:var(--ink);font-weight:700}
+#sources h3{font-size:15px;margin-bottom:2px}
+#sources ul{list-style:none}
+#sources a{display:inline-block;padding:4px 0;color:var(--key);font:500 14px/1.5 var(--mono)}
+#notice{font-size:14px;color:var(--mute)}
+#sources:empty,#notice:empty{display:none}
+@media (max-width:1080px){
+  html:not(.render) #page{grid-template-columns:minmax(0,1fr);padding:16px}
+  #left{max-width:none}#top{padding:12px 16px}
+}
+@media (max-width:620px){
+  #top h1{width:100%}
+  .links a{padding:0 14px}.links .repo{width:44px;padding:0}
+  #chapters{grid-template-columns:7fr 5fr;gap:8px 14px}#chapters button{font-size:14px}
+  #controls button{padding:0 13px}
+}
+@media (max-width:350px){
+  #chapters{grid-template-columns:minmax(0,1fr)}
+}

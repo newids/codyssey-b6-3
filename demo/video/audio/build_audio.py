@@ -35,11 +35,11 @@ MIN_GAP = 0.15
 
 
 def read_timeline() -> tuple[float, list[float]]:
-    source = (HERE.parent / "engine.js").read_text(encoding="utf-8")
+    source = (HERE.parent / "timeline.js").read_text(encoding="utf-8")
     duration = re.search(r"const DURATION = ([\d.]+);", source)
     starts = re.search(r"const STARTS = (\[[^\]]+\]);", source)
     if not duration or not starts:
-        raise ValueError("engine.js 에서 DURATION, STARTS 를 찾지 못했습니다")
+        raise ValueError("timeline.js 에서 DURATION, STARTS 를 찾지 못했습니다")
     return float(duration[1]), json.loads(starts[1])
 
 
@@ -97,7 +97,7 @@ def duck_gain(voice: np.ndarray) -> np.ndarray:
     return (1 - (1 - DUCK) * uniform_filter1d(held, int(0.35 * SR)))[:, None]
 
 
-def export(mix: np.ndarray, seconds: float) -> None:
+def export(mix: np.ndarray, seconds: float, out: Path = OUT, bitrate: str = "160k") -> None:
     """-16 LUFS 로 맞춰 AAC 로 저장한다."""
     with tempfile.TemporaryDirectory() as folder:
         raw = Path(folder) / "mix.wav"
@@ -109,7 +109,7 @@ def export(mix: np.ndarray, seconds: float) -> None:
         measured = (f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
                     f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"{target}:{measured}", "-ar", str(SR), "-t", str(seconds),
-                        "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", OUT], check=True)
+                        "-c:a", "aac", "-b:a", bitrate, "-movflags", "+faststart", out], check=True)
 
 
 def main() -> None:

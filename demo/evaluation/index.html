@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>평가 항목 답변 영상</title>
+<link rel="stylesheet" href="../video/film.css">
+<link rel="stylesheet" href="evaluation.css">
+<link rel="stylesheet" href="player.css">
+<script>if (location.hash === "#render") document.documentElement.classList.add("render");</script>
+</head>
+<body>
+<header id="top">
+  <h1>평가 항목 답변 영상</h1>
+  <nav class="links" aria-label="관련 링크">
+    <a href="https://newids.github.io/codyssey-b6-3/">시연 재생기</a>
+    <a href="https://newids.github.io/codyssey-b6-3/video/">가이드 영상</a>
+    <a class="repo" href="https://github.com/newids/codyssey-b6-3" aria-label="GitHub 저장소" title="GitHub 저장소"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+  </nav>
+</header>
+<main id="page">
+  <div id="left">
+    <div id="screen">
+      <div id="film" role="img" aria-label="평가 질문 20개와 답변을 차례로 설명하는 영상"><div id="world"></div></div>
+    </div>
+    <nav id="chapters" aria-label="평가 질문으로 이동"></nav>
+    <div id="controls">
+      <button id="play" type="button">재생</button>
+      <button id="prev" type="button">이전 질문</button>
+      <button id="next" type="button">다음 질문</button>
+      <button id="mute" type="button" aria-pressed="false" title="M 키로도 바꿉니다">소리 끄기</button>
+      <button id="full" type="button">전체 화면</button>
+      <span id="time"></span>
+    </div>
+  </div>
+  <aside id="panel" aria-label="질문과 답변">
+    <p id="group"></p>
+    <h2 id="question"></h2>
+    <ol id="answer"></ol>
+    <div id="sources"></div>
+    <p id="notice"></p>
+  </aside>
+</main>
+<audio id="audio" src="evaluation.m4a" preload="auto"></audio>
+<script>
+// 글자 폭을 재서 배치하는 장면이 있으므로 글꼴을 먼저 불러온 뒤 장면을 만든다. engine.js 와 moves.js 는 가이드 영상과 함께 쓴다.
+const SCRIPTS = ["timeline.js", "../video/engine.js", "../video/moves.js", "frame.js", "scenes-1.js", "scenes-2.js", "scenes-3.js", "scenes-4.js", "player.js"];
+const root = document.documentElement;
+Promise.all([...document.fonts].map((font) => font.load()))
+  .catch((error) => { root.dataset.fontError = "1"; console.error("글꼴을 불러오지 못해 시스템 글꼴로 재생합니다.", error); })
+  .then(() => SCRIPTS.forEach((src) => {
+    const script = document.createElement("script");
+    script.async = false; // 적은 순서대로 실행
+    script.src = src;
+    if (src === "player.js") script.onload = () => { root.dataset.ready = "1"; };
+    document.body.append(script);
+  }));
+</script>
+</body>
+</html>
